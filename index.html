@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibi-Pipi simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ibi-Pipi simulator</h1>
+            <p class="subtitle">Træk et tilfældigt maleri fra den danske kulturarv og tegn løs</p>
+        </header>
+
+        <!-- Canvas Area -->
+        <section id="canvas-section" class="canvas-section">
+            <div class="toolbar">
+                <div class="tool-group tools-vertical">
+                    <div class="tools-row">
+                        <button id="brush-tool" class="tool-btn active" title="Pensel">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                                <path d="M2 2l7.586 7.586"></path>
+                                <circle cx="11" cy="11" r="2"></circle>
+                            </svg>
+                        </button>
+                        <button id="eraser-tool" class="tool-btn" title="Viskelæder">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 20H7L3 16L11 8L17 14L13 18"></path>
+                                <path d="M9 12L15 18"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <button id="clear-canvas" class="action-btn clear-btn" title="Ryd tegning">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                        Ryd
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <div class="color-palette" id="color-palette">
+                        <div class="color-swatch active" data-color="#000000" style="background-color: #000000;" title="Black"></div>
+                        <div class="color-swatch" data-color="#808080" style="background-color: #808080;" title="Gray"></div>
+                        <div class="color-swatch" data-color="#800000" style="background-color: #800000;" title="Maroon"></div>
+                        <div class="color-swatch" data-color="#FF0000" style="background-color: #FF0000;" title="Red"></div>
+                        <div class="color-swatch" data-color="#808000" style="background-color: #808000;" title="Olive"></div>
+                        <div class="color-swatch" data-color="#FFFF00" style="background-color: #FFFF00;" title="Yellow"></div>
+                        <div class="color-swatch" data-color="#008000" style="background-color: #008000;" title="Green"></div>
+                        <div class="color-swatch" data-color="#00FF00" style="background-color: #00FF00;" title="Lime"></div>
+                        <div class="color-swatch" data-color="#008080" style="background-color: #008080;" title="Teal"></div>
+                        <div class="color-swatch" data-color="#00FFFF" style="background-color: #00FFFF;" title="Cyan"></div>
+                        <div class="color-swatch" data-color="#000080" style="background-color: #000080;" title="Navy"></div>
+                        <div class="color-swatch" data-color="#0000FF" style="background-color: #0000FF;" title="Blue"></div>
+                        <div class="color-swatch" data-color="#800080" style="background-color: #800080;" title="Purple"></div>
+                        <div class="color-swatch" data-color="#FF00FF" style="background-color: #FF00FF;" title="Magenta"></div>
+                        <div class="color-swatch" data-color="#FFFFFF" style="background-color: #FFFFFF;" title="White"></div>
+                        <div class="color-swatch" data-color="#FFA500" style="background-color: #FFA500;" title="Orange"></div>
+                    </div>
+                </div>
+
+                <div class="tool-group">
+                    <label for="brush-size" class="brush-size-label">
+                        <span>Størrelse: <span id="size-value">5</span></span>
+                        <input type="range" id="brush-size" min="1" max="50" value="5">
+                    </label>
+                </div>
+            </div>
+
+            <div class="content-wrapper">
+                <div class="canvas-wrapper">
+                    <div class="canvas-container">
+                        <canvas id="background-canvas"></canvas>
+                        <canvas id="drawing-canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="info-wrapper">
+                    <div id="painting-info" class="painting-info">
+                        <!-- Painting info will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="download-section">
+                <button id="new-image-btn" class="action-btn secondary" title="Hent nyt billede">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    <span id="new-image-text">Nyt billede</span>
+                </button>
+                <button id="download-btn" class="action-btn primary download-btn" title="Download billede">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download
+                </button>
+            </div>
+        </section>
+
+        <div class="attribution">
+            Alle malerier er en del af Public Domain og bliver kaldt gennem Statens Museum for Kunsts API <a href="https://open.smk.dk/" target="_blank" rel="noopener noreferrer">SMK.OPEN</a>.<br>
+            Lad være venligst være med at tegne på rigtige malerier.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
